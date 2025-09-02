@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>My Birthday Countdown</title>
+  <style>
+    body {
+      background: #d4527b;
+      font-family: 'Segoe UI', Arial, sans-serif;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+    }
+    .container {
+      background: #ed7baa;
+      border-radius: 30px;
+      box-shadow: 0 8px 30px rgba(85, 13, 61, 0.18);
+      padding: 32px 18px 20px 18px;
+      width: 340px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .title {
+      font-size: 2em;
+      color: #fff0f6;
+      letter-spacing: 1px;
+      font-weight: bold;
+    }
+    .avatar-frame {
+      width: 180px;
+      height: 180px;
+      background: #d04a88;
+      border-radius: 50%;
+      margin: 20px auto 7px auto;
+      overflow: hidden;
+      position: relative;
+      border: 8px solid #fff0f6;
+      box-shadow: 0 8px 32px rgba(85, 13, 61, 0.10);
+    }
+    .avatar-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    .party-hat {
+      width: 45px;
+      position: absolute;
+      left: 50%;
+      transform: translateX(-50%);
+      top: -23px;
+    }
+    .subtitle {
+      font-size: 1.3em;
+      color: #fff0f6;
+      margin: 10px 0 5px 0;
+      font-weight: bold;
+    }
+    .only-text {
+      color: #ffe0ef;
+      margin-bottom: 6px;
+      font-size: 1.1em;
+    }
+    .countdown-container {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      margin: 15px 0 5px 0;
+      background: #de689e;
+      border-radius: 15px;
+      padding: 8px 0;
+    }
+    .dog-icon {
+      width: 54px;
+      margin: 0 12px;
+      flex-shrink: 0;
+    }
+    .countdown {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      background: none;
+      color: #fff;
+      font-size: 1.5em;
+      font-weight: bold;
+    }
+    .countdown-section {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      min-width: 38px;
+    }
+    .count-label {
+      font-size: .67em;
+      color: #ffe0ef;
+      font-weight: normal;
+      letter-spacing: 1px;
+    }
+    .footer-text {
+      color: #fff0f7;
+      font-size: 1.2em;
+      margin-top: 16px;
+      letter-spacing: 0.5px;
+      font-weight: bold;
+    }
+    /* Paw print background using data URI */
+    .container::before {
+      content: '';
+      position: absolute;
+      left: 0; top: 0; width: 100%; height: 100%;
+      background: url('data:image/svg+xml;utf8,<svg width="42" height="42" xmlns="http://www.w3.org/2000/svg"><g opacity="0.11"><ellipse cx="21" cy="33" rx="10" ry="6" fill="white"/><ellipse cx="9" cy="17" rx="4" ry="3" fill="white"/><ellipse cx="21" cy="13" rx="4" ry="3" fill="white"/><ellipse cx="33" cy="17" rx="4" ry="3" fill="white"/><ellipse cx="14" cy="25" rx="3" ry="2" fill="white"/><ellipse cx="28" cy="25" rx="3" ry="2" fill="white"/></g></svg>') repeat;
+      opacity: 1;
+      z-index: 0;
+      border-radius: 30px;
+    }
+    .container > * {
+      position: relative;
+      z-index: 2;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="title">My Birthday Countdown</div>
+    <div class="avatar-frame">
+      <!-- Your image here -->
+      <img src="avatar.jpg" alt="Avatar">
+    </div>
+    <div class="subtitle">I'm turning 22!</div>
+    <div class="only-text">Only</div>
+    <div class="countdown-container">
+      <!-- Left Dog SVG: cute and prominent -->
+      <img class="dog-icon" src="data:image/svg+xml;utf8,<svg viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'><ellipse cx='30' cy='37' rx='22' ry='18' fill='%23fcd2a2'/><ellipse cx='13' cy='24' rx='10' ry='13' fill='%23e89268'/><ellipse cx='47' cy='24' rx='10' ry='13' fill='%23e89268'/><ellipse cx='30' cy='44' rx='12' ry='8' fill='%23fff'/><ellipse cx='20' cy='38' rx='4' ry='7' fill='%23fff'/><ellipse cx='40' cy='38' rx='4' ry='7' fill='%23fff'/><circle cx='30' cy='41' r='3.5' fill='%23684e2c'/><ellipse cx='21' cy='32' rx='2.4' ry='3.5' fill='%23684e2c'/><ellipse cx='39' cy='32' rx='2.4' ry='3.5' fill='%23684e2c'/></svg>" alt="Dog Icon" />
+      <div class="countdown">
+        <div class="countdown-section">
+          <span id="days">00</span>
+          <span class="count-label">DAYS</span>
+        </div>
+        <div class="countdown-section">
+          <span id="hours">00</span>
+          <span class="count-label">HOURS</span>
+        </div>
+        <div class="countdown-section">
+          <span id="minutes">00</span>
+          <span class="count-label">MINUTES</span>
+        </div>
+        <div class="countdown-section">
+          <span id="seconds">00</span>
+          <span class="count-label">SECONDS</span>
+        </div>
+      </div>
+      <!-- Right Dog SVG: cute and prominent -->
+      <img class="dog-icon" src="data:image/svg+xml;utf8,<svg viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'><ellipse cx='30' cy='37' rx='22' ry='18' fill='%23ffe2b2'/><ellipse cx='14' cy='24' rx='11' ry='13' fill='%23dda96b'/><ellipse cx='47' cy='24' rx='11' ry='13' fill='%23dda96b'/><ellipse cx='30' cy='44' rx='14' ry='8' fill='%23fff'/><ellipse cx='21' cy='38' rx='5' ry='7' fill='%23fff'/><ellipse cx='40' cy='38' rx='5' ry='7' fill='%23fff'/><circle cx='30' cy='41' r='3.5' fill='%23684e2c'/><ellipse cx='22' cy='32' rx='2.9' ry='3.8' fill='%23684e2c'/><ellipse cx='38' cy='32' rx='2.9' ry='3.8' fill='%23684e2c'/></svg>" alt="Dog Icon" />
+    </div>
+    <div class="footer-text">until my birthday!</div>
+  </div>
+  <script>
+    // Countdown to 19 September (month is 0-based: 8 = September)
+    function getNextBirthday() {
+      const now = new Date();
+      let year = now.getFullYear();
+      let birthday = new Date(year, 8, 19, 0, 0, 0); // September 19
+      if (birthday < now) {
+        birthday.setFullYear(year + 1);
+      }
+      return birthday;
+    }
+    const targetDate = getNextBirthday();
+    function updateCountdown() {
+      const now = new Date();
+      const distance = targetDate - now;
+      if (distance <= 0) {
+        document.getElementById('days').textContent = "0";
+        document.getElementById('hours').textContent = "0";
+        document.getElementById('minutes').textContent = "0";
+        document.getElementById('seconds').textContent = "0";
+        return;
+      }
+      const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+      const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+      const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+      document.getElementById('days').textContent = days;
+      document.getElementById('hours').textContent = ("0"+hours).slice(-2);
+      document.getElementById('minutes').textContent = ("0"+minutes).slice(-2);
+      document.getElementById('seconds').textContent = ("0"+seconds).slice(-2);
+    }
+    setInterval(updateCountdown, 1000);
+    updateCountdown();
+  </script>
+</body>
+</html>
